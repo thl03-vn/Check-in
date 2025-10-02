@@ -1,0 +1,27 @@
+function doPost(e) {
+  try {
+    // Mở trang tính đang hoạt động
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+    // Lấy dữ liệu được gửi từ form
+    var params = e.parameter;
+    var timestamp = new Date();
+    var stt = params.stt;
+    var name = params.hoTen;
+    var phone = params.sdt;
+
+    // Thêm một dòng mới vào cuối trang tính
+    sheet.appendRow([timestamp, stt, name, phone]);
+
+    // Trả về một phản hồi JSON báo hiệu thành công
+    return ContentService
+      .createTextOutput(JSON.stringify({ 'result': 'success' }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    // Trả về phản hồi lỗi nếu có vấn đề
+    return ContentService
+      .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
